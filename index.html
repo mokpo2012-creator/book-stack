@@ -15,7 +15,7 @@
 <style>
 :root{
   --bg:#f4ecdf;--card:#fbf6ec;--card2:#efe5d3;--line:#ded0b8;
-  --text:#3d2f22;--sub:#71614b;--accent:#bd5a34;--accentText:#b45330;--accent2:#b5702a;--good:#4f7f45;
+  --text:#3d2f22;--sub:#71614b;--accent:#bd5a34;--accentText:#b45330;--accent2:#b5702a;--good:#426c39;
   color-scheme:light;
   --radius:14px;--oak:#d6a873;--paper:#f7eedd;--ink:#3d2f22;--fab:#6f6b3c;
   --serif:"AppleMyungjo","Noto Serif KR","Noto Serif CJK KR","Batang","Nanum Myeongjo",serif;
@@ -71,7 +71,7 @@ header select{background:#eadfca;border-color:#d9c9ae}
 /* 책장 보기: 평점별 칸에 표지를 가로로 진열 */
 .shelfWrap{width:100%}
 .shelfBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.shelfBar select{width:auto;min-width:150px;font-weight:700;font-size:16px;color:var(--accent2);background:var(--card)}
+.shelfBar select{width:auto;min-width:150px;font-weight:700;font-size:16px;color:var(--accentText);background:var(--card)}
 .shelfBar small{color:var(--sub)}
 .coverShelf{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;padding:12px 10px 13px;margin-bottom:14px;border-radius:2px;background:linear-gradient(180deg,#e2d4bc,#efe5d3 70%);box-shadow:inset 0 8px 12px rgba(90,60,30,.22),0 10px 10px -5px rgba(90,60,30,.35)}
 .coverShelf:after{content:"";position:absolute;left:-2px;right:-2px;bottom:0;height:13px;border-radius:1px;background:var(--oak) var(--wood);box-shadow:inset 0 2px 0 rgba(255,240,215,.5)}
@@ -108,9 +108,9 @@ header select{background:#eadfca;border-color:#d9c9ae}
 .hs{position:relative;display:inline-block}
 .hs::before{content:'★';position:absolute;left:0;top:0;width:50%;overflow:hidden;white-space:nowrap}
 .syncChip{flex:none;font-size:11px;color:var(--sub);white-space:nowrap;padding:4px 6px}
-.syncChip.warn{color:var(--accentText);font-weight:700}
+.syncChip.warn{color:#a8432d;font-weight:700}
 .snippet{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-mark{background:rgba(189,90,52,.22);color:inherit;border-radius:2px}
+mark{background:rgba(189,90,52,.22);color:var(--text);border-radius:2px}
 .filterRow{display:flex;gap:8px;padding:0 16px 10px}
 .filterRow input{flex:1}
 .filterRow select{width:auto}
@@ -1278,7 +1278,7 @@ function renderStats(){
   if(isNow){
     const doy=(Date.now()-new Date(+statY,0,1))/864e5, expect=cfg.goal*doy/365;
     const diff=yb.length-expect;
-    paceTxt=diff>=0?`예상 페이스보다 <b style="color:var(--good)">${diff.toFixed(1)}권 앞서</b> 있어요 👏`:`목표 페이스보다 <b style="color:var(--accent2)">${(-diff).toFixed(1)}권</b> 뒤처졌어요. 화이팅!`;
+    paceTxt=diff>=0?`예상 페이스보다 <b style="color:var(--good)">${diff.toFixed(1)}권 앞서</b> 있어요 👏`:`목표 페이스보다 <b style="color:var(--accentText)">${(-diff).toFixed(1)}권</b> 뒤처졌어요. 화이팅!`;
   }
   const months=Array.from({length:12},(_,i)=>yb.filter(b=>+b.end.slice(5,7)===i+1).length);
   const mx=Math.max(1,...months);
@@ -1292,7 +1292,7 @@ function renderStats(){
 
   $('#statsBody').innerHTML=`
     <div class="sec"><h3>🎯 ${statY}년 목표</h3>
-      <div style="display:flex;justify-content:space-between"><b style="font-size:22px">${yb.length} <small style="color:var(--sub);font-size:14px">/ ${cfg.goal}권</small></b><b style="color:var(--accent2)">${pct}%</b></div>
+      <div style="display:flex;justify-content:space-between"><b style="font-size:22px">${yb.length} <small style="color:var(--sub);font-size:14px">/ ${cfg.goal}권</small></b><b style="color:var(--accentText)">${pct}%</b></div>
       <div class="goalBar"><i style="width:${pct}%"></i></div>
       <div class="hint" style="margin:0">${paceTxt}</div></div>
     <div class="sec"><div class="kpis">
@@ -1401,7 +1401,7 @@ function openSearch(preset={}){
       <button class="btn ghost" id="manualBtn">✏️ 직접 입력</button>
     </div>
     <div id="scanArea" class="hidden" style="margin-top:10px"><video id="scanVideo" playsinline muted></video><p class="hint">책 뒷면 ISBN 바코드를 비춰주세요.</p></div>
-    <div class="results" id="results"><p class="hint">검색하면 표지 이미지와 정보가 자동으로 채워져요.</p>${cfg.kakaoKey?'':'<p class="hint" style="color:var(--accent2)">💡 설정 → 카카오 API 키를 넣으면 국내 책 검색이 훨씬 정확해져요.</p>'}</div>`,
+    <div class="results" id="results"><p class="hint">검색하면 표지 이미지와 정보가 자동으로 채워져요.</p>${cfg.kakaoKey?'':'<p class="hint">💡 설정 → 카카오 API 키를 넣으면 국내 책 검색이 훨씬 정확해져요.</p>'}</div>`,
   m=>{
     let turn=0; // 기다리는 동안 다시 검색하거나 다른 책을 누르면 먼저 것은 버린다
     const go=async()=>{
@@ -2152,7 +2152,7 @@ function readCode(text){
 $('#codeMake').onclick=()=>{
   if(!syncOn()&&!cfg.kakaoKey&&!cfg.nlKey&&!cfg.googleKey) return toast('옮길 연결 정보가 아직 없어요');
   modal(`<div class="sheetHead"><h2>연결 코드</h2><button class="iconbtn" data-close>✕</button></div>
-    <p class="hint" style="color:var(--accentText);font-weight:700">이 코드를 아는 사람은 내 기록을 읽고 고칠 수 있고 내 API 키를 쓸 수 있습니다. 내 기기로만 옮기고, 형에게도 보내지 마세요.</p>
+    <p class="hint" style="color:#a8432d;font-weight:700">이 코드를 아는 사람은 내 기록을 읽고 고칠 수 있고 내 API 키를 쓸 수 있습니다. 내 기기로만 옮기고, 형에게도 보내지 마세요.</p>
     <label class="hint" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="codeKeys" checked style="width:auto">책 정보 API 키도 함께 옮기기</label>
     <textarea id="codeText" readonly style="height:90px;font-size:11px;word-break:break-all"></textarea>
     <div class="btns"><button class="btn" id="codeCopy">복사</button>${navigator.share?'<button class="btn ghost" id="codeShare">보내기</button>':''}</div>
