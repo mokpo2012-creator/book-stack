@@ -2,7 +2,7 @@
 // 앱 파일은 네트워크를 먼저 시도해 수정 사항이 바로 반영되고, 표지는 한 번 본 것을 저장해 둔다.
 // API 요청과 동기화(POST)는 건드리지 않는다.
 const APP_CACHE = 'app-v2';
-const COVER_CACHE = 'covers-v1';
+const COVER_CACHE = 'covers-v2';
 const APP_FILES = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const NETWORK_WAIT = 3000; // 인터넷이 느리면 이만큼만 기다리고 저장본을 보여 준다
 const COVER_MAX = 500;
@@ -36,9 +36,12 @@ async function cover(req) {
   if (saved) return saved;
   const res = await fetch(req);
   if (res.ok || res.type === 'opaque') {
-    await cache.put(req, res.clone());
-    const keys = await cache.keys();
-    if (keys.length > COVER_MAX) await cache.delete(keys[0]);
+    // 다른 사이트의 응답은 성공 여부를 알 수 없어 오류도 저장될 수 있다. 앱이 열리지 않는 표지를 찾아 지운다(checkCovers)
+    try {
+      await cache.put(req, res.clone());
+      const keys = await cache.keys();
+      if (keys.length > COVER_MAX) await cache.delete(keys[0]);
+    } catch (e) {} // 저장 공간이 차도 표지는 보여 준다
   }
   return res;
 }

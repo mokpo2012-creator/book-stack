@@ -38,7 +38,7 @@ header select{width:auto;min-height:44px;padding:6px 10px;font-weight:700;font-s
 .iconbtn{width:44px;height:44px;border-radius:12px;background:var(--card);display:grid;place-items:center;font-size:19px}
 
 .seg{display:flex;background:var(--card);border-radius:12px;padding:4px;margin:0 16px 12px}
-.seg button{flex:1;padding:9px;border-radius:9px;color:var(--sub);font-weight:600}
+.seg button{flex:1;min-height:44px;padding:9px;border-radius:9px;color:var(--sub);font-weight:600}
 .seg button.on{background:var(--accentText);color:#fff}
 
 /* ----- 쌓아보기 ----- */
@@ -82,9 +82,9 @@ header select{background:#eadfca;border-color:#d9c9ae}
 .coverBook .ribbon{position:absolute;top:0;right:8px;width:12px;height:30px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
 /* 글자 설정 */
 .colorPick{display:flex;gap:6px;align-items:center}
-.colorPick button{flex:1;padding:9px 0;border-radius:10px;background:var(--card2);color:var(--sub);font-size:13px}
+.colorPick button{flex:1;min-height:44px;padding:9px 0;border-radius:10px;background:var(--card2);color:var(--sub);font-size:13px}
 .colorPick button.on{background:var(--accentText);color:#fff}
-.colorPick input[type=color]{flex:none;width:44px;height:38px;padding:3px;border-radius:10px;cursor:pointer}
+.colorPick input[type=color]{flex:none;width:44px;height:44px;padding:3px;border-radius:10px;cursor:pointer}
 .sizeRow{display:flex;align-items:center;gap:12px}
 .sizeRow input[type=range]{flex:1;padding:0;accent-color:var(--accent);border:0;background:none}
 .sizeRow b{min-width:38px;text-align:right}
@@ -122,7 +122,7 @@ mark{background:rgba(189,90,52,.22);color:inherit;border-radius:2px}
 .calHead{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 6px 2px}
 .calHead b{font-size:20px;white-space:nowrap}
 .calNav,.calTools{display:flex;align-items:center}
-.calTools .iconbtn{width:36px;font-size:17px}
+.calTools .iconbtn{width:44px;font-size:17px}
 .calTools .iconbtn:disabled{opacity:.3}
 .calZoom{overflow:hidden;touch-action:pan-y}
 .calZoom.zoomed{touch-action:none;cursor:grab}
@@ -177,13 +177,13 @@ nav .add i{background:var(--fab);width:50px;height:50px;border-radius:50%;displa
 .blindBtn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--card2);color:var(--text);font-weight:700;letter-spacing:.08em;text-align:left}
 .blindBtn small{font-weight:400;letter-spacing:0;color:var(--sub);font-size:12px}
 .field label{display:block;font-size:13px;color:var(--sub);margin-bottom:5px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .btn{display:block;width:100%;padding:13px;border-radius:12px;background:var(--accentText);color:#fff;font-weight:700;text-align:center}
 .btn.ghost{background:var(--card2);color:var(--text)}
 .btn.danger{background:transparent;color:#a8432d;border:1px solid #dcb5a6}
 .btns{display:flex;gap:8px;margin-top:8px}.btns .btn{flex:1}
 .searchRow{display:flex;gap:8px}
-.searchRow .btn{width:auto;padding:0 16px;flex-shrink:0}
+.searchRow .btn{min-height:44px;width:auto;padding:0 16px;flex-shrink:0}
 .results{margin-top:12px}
 .res{display:flex;gap:12px;padding:8px;border-radius:10px;align-items:center;background:var(--card);margin-bottom:8px}
 .res .cv{width:46px;height:66px;border-radius:4px;flex-shrink:0}
@@ -194,18 +194,19 @@ nav .add i{background:var(--fab);width:50px;height:50px;border-radius:50%;displa
 .coverEdit{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
 .coverEdit .cv{width:96px;height:138px;border-radius:6px;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .coverEdit .side{flex:1;display:flex;flex-direction:column;gap:6px}
-.coverEdit .side .btn{padding:9px;font-size:13px}
+.coverEdit .side .btn{min-height:44px;padding:9px;font-size:13px}
 .statusPick{display:flex;gap:6px}
-.statusPick button{flex:1;padding:9px;border-radius:10px;background:var(--card2);color:var(--sub);font-size:13px}
+.statusPick button{flex:1;min-height:44px;padding:9px;border-radius:10px;background:var(--card2);color:var(--sub);font-size:13px}
 .statusPick button.on{background:var(--accentText);color:#fff}
 .starPick{display:flex;align-items:center;gap:4px;font-size:38px}
-.starPick button{position:relative;color:#d8cab2;padding:0;line-height:1}
+.starPick button{position:relative;color:#d8cab2;padding:3px 2px;min-width:44px;min-height:44px;line-height:1}
 .starPick button.on{color:var(--accent2)}
-.starPick button.half::before{content:'★';position:absolute;left:0;top:0;width:50%;overflow:hidden;color:var(--accent2)}
+.starPick button.half::before{content:'★';position:absolute;left:0;top:3px;width:100%;text-align:center;clip-path:inset(0 50% 0 0);color:var(--accent2)}
 .starPick small{font-size:14px;color:var(--sub);margin-left:6px}
 .quoteList .q{background:var(--card);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px;line-height:1.55;display:flex;gap:8px}
 .quoteList .q p{margin:0;flex:1}
 .quoteList .q small{color:var(--sub)}
+.quoteList .q button{flex:none;width:44px;height:44px;margin:-10px -12px -10px 0}
 .detailTop{display:flex;gap:16px;margin-bottom:16px}
 .detailTop .cv{width:110px;height:158px;border-radius:6px;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,.5)}
 .cvWrap{position:relative;flex-shrink:0;align-self:flex-start}
@@ -213,12 +214,13 @@ nav .add i{background:var(--fab);width:50px;height:50px;border-radius:50%;displa
 .spineBox{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:14px}
 .spineBox .spPrev{width:34px;height:120px;flex-shrink:0;border-radius:3px;background:var(--card2) center/100% 100% no-repeat;display:grid;place-items:center;color:var(--sub);font-size:10px;text-align:center;line-height:1.3}
 .spineBox .side{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
-.spineBox .side .btn{padding:9px;font-size:13px}
+.spineBox .side .btn{min-height:44px;padding:9px;font-size:13px}
 .spineBox small{color:var(--sub);font-size:12px;line-height:1.45}
 .cropWrap{position:relative;overflow:hidden;margin:0 auto 10px;width:fit-content;max-width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 .cropWrap img{display:block;max-width:100%;max-height:58vh;-webkit-user-drag:none;pointer-events:none}
 .cropBox{position:absolute;border:2px solid var(--accent);box-shadow:0 0 0 9999px rgba(0,0,0,.45);pointer-events:none}
 .cropHint{font-size:13px;color:var(--sub);line-height:1.55;margin:0 0 10px}
+.cvSearch::after{content:'';position:absolute;inset:-5px} /* 보이는 크기는 그대로 두고 누르는 영역만 44px로 */
 .detailTop h2{margin:0 0 6px;font-size:19px;line-height:1.35}
 .detailTop p{margin:3px 0;color:var(--sub);font-size:13px}
 .review{background:var(--card);border-radius:12px;padding:12px 14px;line-height:1.65;white-space:pre-wrap;font-size:14px;margin-bottom:14px}
@@ -277,7 +279,7 @@ nav .add i{background:var(--fab);width:50px;height:50px;border-radius:50%;displa
 
 <!-- ===== 통계 ===== -->
 <section id="v-stats" class="hidden">
-  <header><h1>📊 <select id="statYear"></select></h1></header>
+  <header><h1>📊 <select id="statYear" aria-label="연도 선택"></select></h1></header>
   <div id="statsBody"></div>
 </section>
 
@@ -472,12 +474,39 @@ function sync_(changes) {
 <script>
 /* ================== 저장소 ================== */
 const LS_BOOKS='bookstack.books', LS_CFG='bookstack.cfg', LS_SYNC='bookstack.sync';
-let books = JSON.parse(localStorage.getItem(LS_BOOKS)||'[]');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const statusName={done:'완독',reading:'읽는 중',stopped:'중단'};
+// 시트에서 직접 고친 값이나 백업 파일의 잘못된 값 하나 때문에 화면이 멈추지 않도록 형식을 맞춘다
+function cleanDate(v){
+  const m=String(v||'').match(/^\s*(\d{4})\D*(\d{1,2})\D*(\d{1,2})(?!\d)/);
+  if(!m||+m[2]<1||+m[2]>12||+m[3]<1||+m[3]>31) return '';
+  return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+}
+function cleanBook(b){
+  if(!/^[\w-]+$/.test(b.id||'')) b.id=uid();
+  ['title','author','publisher','cover','isbn','review'].forEach(k=>{b[k]=b[k]==null?'':String(b[k])});
+  if(!statusName[b.status]){
+    const ko=String(b.status||'').replace(/\s/g,'');
+    b.status=Object.keys(statusName).find(k=>statusName[k].replace(/\s/g,'')===ko)||'done';
+  }
+  b.rating=Math.min(5,Math.max(0,Math.round((Number(b.rating)||0)*2)/2));
+  ['pages','widthMm','heightMm'].forEach(k=>{if(b[k]!==undefined) b[k]=Math.max(0,Number(b[k])||0)});
+  b.start=cleanDate(b.start); b.end=cleanDate(b.end);
+  b.quotes=(Array.isArray(b.quotes)?b.quotes:[]).map(q=>typeof q==='string'?{text:q,page:''}:q).filter(q=>q&&q.text);
+  return b;
+}
+let diskRaw=localStorage.getItem(LS_BOOKS); // 저장 공간에 마지막으로 있던 내용. 다른 탭이 바꿨는지 알아본다
+let books = JSON.parse(diskRaw||'[]').map(cleanBook);
 let cfg = Object.assign({goal:30,kakaoKey:'',googleKey:'',nlKey:'',spineColor:'auto',spineSize:14,syncUrl:'',syncSecret:''}, JSON.parse(localStorage.getItem(LS_CFG)||'{}'));
 books.forEach(b=>{if(/^\d$/.test(b.category||'')) b.category=['총류','철학','종교','사회과학','자연과학','기술과학','예술','언어','문학','역사'][+b.category]}); // 초기 버전의 숫자 분류 정리
 // dirty: 시트에 올려야 할 책 id, deleted: 시트에 알려야 할 삭제 {id:시각}
 let syncSt=Object.assign({dirty:[],deleted:{},lastSync:'',url:''},JSON.parse(localStorage.getItem(LS_SYNC)||'{}'));
-const saveSync=()=>localStorage.setItem(LS_SYNC,JSON.stringify(syncSt));
+// 저장 공간이 가득 차면 오류로 멈추지 않고 사용자에게 알린다
+let storeFull=false;
+function put(key,text){
+  try{localStorage.setItem(key,text);return true}catch(e){storeFull=true;return false}
+}
+const saveSync=()=>put(LS_SYNC,JSON.stringify(syncSt));
 const toTime=s=>Date.parse(s)||0;
 // spine은 기기마다 계산하는 캐시라 수정으로 치지 않는다. 빈 값은 시트에 저장되지 않으므로 없는 것과 같게 본다
 const bookKey=b=>JSON.stringify(Object.keys(b).filter(k=>{
@@ -486,7 +515,50 @@ const bookKey=b=>JSON.stringify(Object.keys(b).filter(k=>{
 }).sort().map(k=>[k,b[k]]));
 books.forEach(b=>{if(!b.updatedAt) b.updatedAt=b.createdAt||new Date(0).toISOString()});
 let snap=new Map(books.map(b=>[b.id,bookKey(b)]));
-// 모든 수정이 여기를 지나므로 직전 저장과 비교해 수정 시각과 삭제 표시를 남긴다
+let disk=new Map(snap); // 저장 공간에 있는 책들의 bookKey
+let diskStale=false; // 두 탭이 동시에 저장해 이 탭의 내용이 저장 공간에서 빠졌으면 true. 다시 써넣어야 한다
+// 같은 앱을 연 다른 탭이 그사이 저장한 것이 있으면 합친다. 같은 책을 양쪽에서 고쳤으면 나중에 고친 쪽을 남긴다
+function pullStored(){
+  const raw=localStorage.getItem(LS_BOOKS);
+  if(raw===null||raw===diskRaw) return false;
+  let list, st;
+  try{list=JSON.parse(raw).map(cleanBook);st=JSON.parse(localStorage.getItem(LS_SYNC)||'{}')}catch(e){return false}
+  let changed=false;
+  const theirs=new Set(list.map(b=>b.id)), now=new Map();
+  list.forEach(t=>{
+    const k=bookKey(t), i=books.findIndex(b=>b.id===t.id), mine=books[i], was=disk.get(t.id);
+    now.set(t.id,k);
+    if(k===was) return;
+    if(!mine){
+      const gone=syncSt.deleted[t.id];
+      if(was!==undefined||(gone&&toTime(gone)>=toTime(t.updatedAt))){diskStale=true;return}
+      books.push(t);
+    }else{
+      const mk=bookKey(mine), tt=toTime(t.updatedAt), mt=toTime(mine.updatedAt);
+      if(mk===k) return;
+      if(mk===was?tt<mt:tt<=mt){diskStale=true;return}
+      books[i]=t;
+    }
+    snap.set(t.id,k); delete syncSt.deleted[t.id]; changed=true;
+    if((st.dirty||[]).includes(t.id)&&!syncSt.dirty.includes(t.id)) syncSt.dirty.push(t.id);
+  });
+  books=books.filter(b=>{
+    if(theirs.has(b.id)) return true;
+    // 저장본에 없다고 지우지 않는다. 다른 탭이 남긴 삭제 표시가 있을 때만 지운다
+    const gone=st.deleted?.[b.id];
+    if(!gone||toTime(gone)<toTime(b.updatedAt)){diskStale=true;return true}
+    snap.delete(b.id); syncSt.dirty=syncSt.dirty.filter(x=>x!==b.id); syncSt.deleted[b.id]=gone;
+    changed=true; return false;
+  });
+  diskRaw=raw; disk=now;
+  return changed;
+}
+function writeBooks(){
+  const changed=pullStored(), raw=JSON.stringify(books), ok=put(LS_BOOKS,raw);
+  if(ok){diskRaw=raw;disk=new Map(snap);storeFull=false;diskStale=false}
+  return {ok,changed};
+}
+// 모든 수정이 여기를 지나므로 직전 저장과 비교해 수정 시각과 삭제 표시를 남긴다. 기기에 저장했으면 true
 const save=()=>{
   const now=new Date().toISOString(), alive=new Set();
   let touched=false;
@@ -498,6 +570,7 @@ const save=()=>{
       snap.set(b.id,k);
       if(!syncSt.dirty.includes(b.id)) syncSt.dirty.push(b.id);
       delete syncSt.deleted[b.id];
+      delete syncRejected[b.id]; // 고쳤으니 다시 올려 본다
       touched=true;
     }
   });
@@ -506,8 +579,12 @@ const save=()=>{
     syncSt.dirty=syncSt.dirty.filter(x=>x!==id);
     touched=true;
   }
-  localStorage.setItem(LS_BOOKS,JSON.stringify(books));
-  if(touched){saveSync();scheduleSync()}
+  pullStored();
+  if(touched) saveSync(); // 책보다 먼저 저장해야, 책이 바뀐 것을 본 다른 탭이 올릴 목록도 함께 읽는다
+  const {ok}=writeBooks();
+  if(touched) scheduleSync(); // 기기에 저장하지 못했어도 시트에는 올린다
+  if(!ok) warnFull();
+  return ok;
 };
 const prefsOf=()=>JSON.stringify([cfg.goal,cfg.spineColor,cfg.spineSize]);
 let prefsKey=prefsOf();
@@ -516,8 +593,29 @@ const saveCfg=()=>{
     prefsKey=prefsOf(); cfg.prefsAt=new Date().toISOString();
     syncSt.prefsDirty=true; saveSync(); scheduleSync();
   }
-  localStorage.setItem(LS_CFG,JSON.stringify(cfg));
+  if(!put(LS_CFG,JSON.stringify(cfg))) warnFull();
 };
+let fullAsking=false;
+async function warnFull(){
+  if(fullAsking) return;
+  fullAsking=true;
+  const more=syncOn()?'시트에는 계속 올리고 있어요. 동기화가 끝나면 사진이 드라이브로 옮겨져 공간이 다시 생깁니다.':'설정에서 구글 시트 동기화를 켜면 사진이 드라이브로 옮겨져 공간이 생깁니다.';
+  const yes=await askConfirm('이 기기의 저장 공간이 가득 차 방금 바꾼 내용을 저장하지 못했어요. 앱을 닫으면 사라질 수 있으니 백업 파일을 내려받아 두세요. '+more,'백업 내려받기','닫기');
+  fullAsking=false;
+  if(yes) exportBackup();
+}
+// 다른 탭에서 저장하면 이 탭에도 바로 반영한다
+addEventListener('storage',e=>{
+  if(e.key===LS_BOOKS){
+    const changed=pullStored();
+    if(diskStale){saveSync();writeBooks()}
+    if(changed&&view!=='set') render();
+  }
+  if(e.key===LS_CFG&&e.newValue){
+    try{Object.assign(cfg,JSON.parse(e.newValue))}catch(_){return}
+    prefsKey=prefsOf(); drawSyncStatus();
+  }
+});
 
 /* ================== 유틸 ================== */
 const $=s=>document.querySelector(s);
@@ -525,7 +623,6 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today=()=>ymd(new Date());
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
 const PALETTE=['#f7a8a0','#f9c9c4','#f4b183','#f7d58b','#bfe3a4','#a8d8d0','#a9c8f0','#c6b6f0','#f0b6d8','#e8e1d4','#f29e93','#ffd1a9'];
 const colorOf=b=>PALETTE[hash(b.id+b.title)%PALETTE.length];
@@ -535,7 +632,6 @@ const starStr=r=>{
   return '★'.repeat(full)+(half?'<span class="hs">☆</span>':'')+'☆'.repeat(5-full-half);
 };
 const starTxt=r=>r?'★'.repeat(Math.floor(r))+'☆'.repeat(5-Math.floor(r))+` ${r}점`:'';
-const statusName={done:'완독',reading:'읽는 중',stopped:'중단'};
 const bookDate=b=>b.end||b.start||b.createdAt?.slice(0,10)||'';
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
 function coverStyle(url){return url?`style="background-image:url('${esc(url)}')"`:''}
@@ -637,16 +733,17 @@ const normBook=s=>String(s||'').replace(/\(.*?\)/g,'').replace(/[^0-9a-zA-Z가-�
 async function findCoverExact(b){
   const name=String(b.title||'').replace(/\s*\(.*?\)/g,'').trim(), first=String(b.author||'').split(',')[0].trim();
   const nt=normBook(name), np=normBook(b.publisher), na=normBook(first);
+  if(!nt) return '';
   for(const q of [`${name} ${first}`.trim(),name]){
     const hits=(await searchBooks(q)).filter(x=>{
       const ht=normBook(x.title);
       return x.cover&&ht&&(ht.includes(nt)||nt.includes(ht));
     }).map(x=>({x,pub:!!np&&normBook(x.publisher)===np,auth:!!na&&normBook(x.author).includes(na)}))
-      .filter(h=>h.pub||h.auth||(!np&&!na));
+      .filter(h=>h.pub||h.auth||(!np&&!na&&normBook(h.x.title)===nt)); // 저자도 출판사도 모르면 제목이 똑같을 때만
     const hit=hits.find(h=>h.pub&&h.auth)||hits.find(h=>h.pub)||hits[0];
     if(!hit) continue;
     if(hit.pub&&!b.isbn&&hit.x.isbn) b.isbn=hit.x.isbn;
-    if(!b.author&&hit.x.author) b.author=hit.x.author;
+    if(hit.pub&&!b.author&&hit.x.author) b.author=hit.x.author;
     return hit.x.cover;
   }
   return '';
@@ -657,6 +754,24 @@ async function findCover(b){
   const hit=r.find(x=>x.cover);
   if(hit&&!b.isbn&&hit.isbn) b.isbn=hit.isbn;   // ISBN을 알아두면 쪽수·판형 보완 가능
   return hit?hit.cover:'';
+}
+
+// 찾는 동안 동기화나 수정으로 기록이 바뀔 수 있어, 사본으로 찾은 뒤 지금 기록의 빈 칸에만 채운다
+async function fillBook(id,findIsbn=false){
+  const live=()=>books.find(x=>x.id===id), old=live();
+  if(!old) return false;
+  const b={...old};
+  if(!b.cover||(findIsbn&&!b.isbn)){
+    const c=await (b.isbn?findCover(b):findCoverExact(b)).catch(()=>'');
+    if(c&&!b.cover) b.cover=c;
+  }
+  if(b.isbn&&(findIsbn||!b.pages||!b.heightMm)) await enrich(b).catch(()=>{});
+  const cur=live();
+  if(!cur||cur.title!==old.title||(cur.isbn&&cur.isbn!==b.isbn)) return false;
+  let changed=false;
+  ['cover','isbn','author','publisher','pages','widthMm','heightMm','category'].forEach(k=>{if(!cur[k]&&b[k]){cur[k]=b[k];changed=true}});
+  if(changed) save();
+  return changed;
 }
 
 /* ================== 화면 전환 ================== */
@@ -672,6 +787,7 @@ function render(){
   if(view==='stack') renderStack();
   if(view==='cal') renderCal();
   if(view==='stats') renderStats();
+  checkCovers();
   if(view==='set'){ $('#goalIn').value=cfg.goal; $('#kakaoKey').value=cfg.kakaoKey; $('#googleKey').value=cfg.googleKey; $('#nlKey').value=cfg.nlKey; $('#syncUrl').value=cfg.syncUrl; $('#syncSecret').value=cfg.syncSecret; drawSyncStatus(); }
 }
 
@@ -689,7 +805,7 @@ document.querySelectorAll('#stackSeg button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#stackSeg button').forEach(x=>x.classList.toggle('on',x===b));
   renderStack();
 });
-$('#searchToggle').onclick=()=>{$('#filterRow').classList.toggle('hidden'); if(!$('#filterRow').classList.contains('hidden'))$('#q').focus(); else{$('#q').value='';renderStack()}};
+$('#searchToggle').onclick=()=>{$('#filterRow').classList.toggle('hidden'); if(!$('#filterRow').classList.contains('hidden'))$('#q').focus(); else{$('#q').value='';$('#statusFilter').value='all';renderStack()}}; // 보이지 않는 필터가 남지 않게 함께 푼다
 $('#q').oninput=renderStack; $('#statusFilter').onchange=renderStack;
 
 const COMPARE=[ // 비교 대상 (cm)
@@ -710,11 +826,12 @@ function filtered(){
   const re=searchRe(), st=$('#statusFilter').value;
   const byDate=(a,b)=>bookDate(b).localeCompare(bookDate(a))||(b.createdAt||'').localeCompare(a.createdAt||'');
   const list=books.filter(b=>{
-    if(!re&&selYear!=='all'&&bookDate(b).slice(0,4)!==selYear) return false; // 검색은 모든 연도에서 찾는다
+    // 검색은 모든 연도에서 찾고, 읽는 중인 책은 해가 바뀌어도 늘 보여 준다
+    if(!re&&selYear!=='all'&&b.status!=='reading'&&bookDate(b).slice(0,4)!==selYear) return false;
     if(st!=='all'&&b.status!==st) return false;
     return !re||re.test([b.title,b.subtitle,b.author,b.publisher,b.isbn,b.category,b.review,...(b.quotes||[]).map(x=>x.text)].join('\n'));
   });
-  if(!re) return list.sort(byDate);
+  if(!re) return list.sort((a,b)=>(b.status==='reading')-(a.status==='reading')||byDate(a,b));
   const named=b=>re.test(b.title||'')||re.test(b.author||'')?0:1; // 제목·저자에서 찾은 책을 먼저
   return list.sort((a,b)=>named(a)-named(b)||byDate(a,b));
 }
@@ -744,7 +861,15 @@ function renderSearch(list,re){
       </div>
     </div>`).join('');
 }
-function renderStack(){
+function emptyHtml(){
+  if(!books.length) return `<div class="empty"><div class="big">📖</div>아직 기록한 책이 없어요.<br>아래 <b>＋ 기록</b>을 눌러 첫 책을 쌓아보세요!</div>`;
+  const st=$('#statusFilter').value, year=selYear==='all'?'':`${selYear}년에 `;
+  return `<div class="empty"><div class="big">📖</div>${year}${st==='all'?'기록한':`'${statusName[st]}' 상태인`} 책이 아직 없어요.<br>지금까지의 기록 ${books.length}권은 그대로 있어요.
+    <button class="btn ghost" style="margin-top:16px" onclick="showAllBooks()">전체 기록 보기</button></div>`;
+}
+function showAllBooks(){selYear='all';$('#statusFilter').value='all';renderStack()}
+function renderStack(){drawStack();checkCovers()}
+function drawStack(){
   fillYearSel($('#yearSel'),selYear,true);
   const list=filtered(), re=searchRe();
   if(re) return renderSearch(list,re);
@@ -752,7 +877,7 @@ function renderStack(){
   $('#stackWrap').classList.toggle('hidden',stackMode==='list');
   $('#listWrap').classList.toggle('hidden',stackMode!=='list');
   if(!list.length){
-    const html=`<div class="empty"><div class="big">📖</div>아직 기록한 책이 없어요.<br>아래 <b>＋ 기록</b>을 눌러 첫 책을 쌓아보세요!</div>`;
+    const html=emptyHtml();
     $('#stackWrap').innerHTML=html; $('#listWrap').innerHTML=html; return;
   }
   if(stackMode==='list'){
@@ -853,15 +978,16 @@ let spineBusy=false; const spineFailed=new Set();
 async function queueSpineColors(){
   if(spineBusy) return;
   spineBusy=true;
-  let changed=false;
-  for(const b of books){
-    if(!b.cover||(b.spine?.src===b.cover&&b.spine.stripFg)||spineFailed.has(b.cover)) continue;
+  let changed=0;
+  for(const {id,cover,spine} of [...books]){
+    if(!cover||(spine?.src===cover&&spine.stripFg)||spineFailed.has(cover)) continue;
     try{
-      const p=await extractSpine(b.cover);
-      if(p){b.spine={...p,src:b.cover};changed=true;save();}
-      else spineFailed.add(b.cover);
-    }catch(e){spineFailed.add(b.cover)}
+      const p=await extractSpine(cover), b=books.find(x=>x.id===id); // 색을 읽는 동안 동기화로 바뀌었을 수 있다
+      if(p&&b?.cover===cover){b.spine={...p,src:cover};if(++changed%10===0) writeBooks()}
+      else if(!p) spineFailed.add(cover);
+    }catch(e){spineFailed.add(cover)}
   }
+  if(changed%10) writeBooks();
   spineBusy=false;
   if(changed&&view==='stack') renderStack();
 }
@@ -894,6 +1020,34 @@ function spineHtml(b,z=0){
   const h=Math.round(Math.max(30,Math.min(76,20+(b.pages||280)/11)));
   return `<div class="spine" data-id="${b.id}" style="${spineVars(b)}height:${h}px;width:${w}%;z-index:${z}">${spineImg(b,`width:${h}px;height:${px}px;`)}${spineInner(b,px-30)}</div>`;
 }
+/* ---------- 깨진 표지 되살리기 ----------
+   표지 서버가 잠깐 오류를 내면 서비스 워커가 그 오류를 표지로 알고 저장해 계속 깨져 보인다(다른 사이트 응답은 성공 여부를 알 수 없다).
+   화면에 쓴 표지가 열리지 않으면 저장본을 지우고 한 번 더 받는다 */
+const coverChecked=new Set();
+async function reviveCover(url){
+  if(!('caches' in window)||!navigator.onLine) return false;
+  let had=false;
+  try{for(const n of await caches.keys()) if(n.startsWith('covers')&&await (await caches.open(n)).delete(url,{ignoreVary:true})) had=true}catch(e){}
+  if(!had) return false;
+  return new Promise(ok=>{const i=new Image();i.onload=()=>ok(true);i.onerror=()=>ok(false);i.src=url});
+}
+function checkCovers(){
+  document.querySelectorAll('section:not(.hidden) [style*="background-image"]').forEach(el=>{
+    const url=(el.style.backgroundImage.match(/^url\("(https?:.*)"\)$/)||[])[1];
+    if(!url||coverChecked.has(url)) return;
+    coverChecked.add(url);
+    const i=new Image();
+    i.onerror=async()=>{if(await reviveCover(url)&&view!=='set') render()};
+    i.src=url;
+  });
+}
+document.addEventListener('error',async e=>{
+  const i=e.target;
+  if(i.tagName!=='IMG'||!i.closest('.coverBook')||i.dataset.retried) return;
+  i.dataset.retried=1;
+  const url=i.src;
+  if(await reviveCover(url)){i.removeAttribute('src');i.src=url}
+},true);
 /* ---------- 책장 보기: 평점별로 표지를 가로 진열 ---------- */
 let shelfRating='all';
 // 4.5점은 4점 칸으로 묶는다. 0.5점은 가장 낮은 1점 칸에 넣는다
@@ -1166,38 +1320,74 @@ function linkLabels(root){
   });
 }
 let modalReturn=null;
+let modalUnsaved=null; // 저장하지 않은 내용이 있는지 알려 주는 함수. 작성 창에서만 쓴다
+/* 뒤로 가기: 창이 열려 있으면 앱을 나가지 않고 창만 닫는다. 창을 열 때 방문 기록을 하나 넣고, 닫으면 되돌린다 */
+let confirmCancel=null, popSkip=false;
+const layerOpen=()=>!!($('#modalRoot').firstChild||confirmCancel);
+function pushLayer(){if(!history.state?.layer&&!popSkip) history.pushState({layer:1},'')}
+function dropLayer(){setTimeout(()=>{if(!layerOpen()&&history.state?.layer&&!popSkip){popSkip=true;history.back()}})}
+addEventListener('popstate',()=>{
+  if(popSkip){popSkip=false;if(layerOpen()) pushLayer();return}
+  if(confirmCancel){confirmCancel();if(layerOpen()) pushLayer();return}
+  if($('#modalRoot').firstChild) dismissModal();
+});
+if(history.state?.layer) history.replaceState(null,''); // 창을 연 채 새로 고친 경우
 function modal(html,init){
   const root=$('#modalRoot');
   if(!root.firstChild) modalReturn=document.activeElement; // 창을 닫으면 원래 누르던 곳으로 돌아간다
+  modalUnsaved=null; pushLayer();
   root.innerHTML=`<div class="modal"><div class="sheet" role="dialog" aria-modal="true" tabindex="-1">${html}</div></div>`;
   const m=root.firstChild, sheet=m.firstChild, title=sheet.querySelector('h2');
   if(title) sheet.setAttribute('aria-label',title.textContent.trim());
   m.querySelectorAll('[data-close],.sheetHead .iconbtn').forEach(x=>{if(!x.getAttribute('aria-label')) x.setAttribute('aria-label','닫기')});
   linkLabels(m);
-  m.onclick=e=>{if(e.target===m)closeModal()};
-  m.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);
+  // 창 안에서 글자를 끌어 선택하다 바깥에서 손을 떼도 닫히지 않게, 바깥에서 누르기 시작했을 때만 닫는다
+  let downOut=false;
+  m.onpointerdown=e=>{downOut=e.target===m};
+  m.onclick=e=>{if(e.target===m&&downOut) dismissModal()};
+  m.querySelectorAll('[data-close]').forEach(b=>b.onclick=dismissModal);
   init&&init(m);
   linkLabels(m);
   sheet.focus({preventScroll:true});
 }
 function closeModal(){
   stopScan();$('#modalRoot').innerHTML='';
+  modalUnsaved=null; dropLayer();
   if(modalReturn&&document.contains(modalReturn)) modalReturn.focus({preventScroll:true});
   modalReturn=null;
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modalRoot').firstChild) closeModal()});
+// 사용자가 창을 닫으려 할 때. 쓰던 내용이 있으면 먼저 묻는다
+async function dismissModal(){
+  if(confirmCancel) return;
+  const sheet=$('#modalRoot').firstChild;
+  if(modalUnsaved?.()&&!await askConfirm('저장하지 않은 내용이 있어요. 닫으면 사라집니다.','저장하지 않고 닫기','계속 쓰기')) return;
+  if($('#modalRoot').firstChild===sheet) closeModal();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||e.isComposing) return;
+  if(confirmCancel) confirmCancel();
+  else if($('#modalRoot').firstChild) dismissModal();
+});
+addEventListener('beforeunload',e=>{if(modalUnsaved?.()) e.preventDefault()});
 // 브라우저 기본 confirm()은 앱 내 브라우저 등에서 창 없이 바로 거절될 수 있어 쓰지 않는다
-function askConfirm(msg,okLabel='확인'){
+function askConfirm(msg,okLabel='확인',cancelLabel='취소'){
+  confirmCancel?.();
   return new Promise(done=>{
-    const w=document.createElement('div');
+    const w=document.createElement('div'), back=document.activeElement;
+    const end=ok=>{
+      w.remove(); confirmCancel=null; dropLayer();
+      if(back&&document.contains(back)) back.focus({preventScroll:true});
+      done(ok);
+    };
+    confirmCancel=()=>end(false); pushLayer();
     w.className='modal'; w.style.zIndex=30;
-    w.innerHTML=`<div class="sheet"><p style="margin:4px 0 14px;line-height:1.6">${esc(msg)}</p>
-      <div class="btns"><button class="btn ghost" data-a="0">취소</button><button class="btn" data-a="1">${esc(okLabel)}</button></div></div>`;
+    w.innerHTML=`<div class="sheet" role="alertdialog" aria-modal="true" aria-label="확인"><p style="margin:4px 0 14px;line-height:1.6">${esc(msg)}</p>
+      <div class="btns"><button class="btn ghost" data-a="0">${esc(cancelLabel)}</button><button class="btn" data-a="1">${esc(okLabel)}</button></div></div>`;
     w.onclick=e=>{
       const a=e.target.closest('[data-a]');
-      if(a||e.target===w){w.remove();done(a?.dataset.a==='1')}
+      if(a||e.target===w) end(a?.dataset.a==='1');
     };
-    document.body.append(w);
+    document.body.append(w); w.querySelector('[data-a="0"]').focus({preventScroll:true});
   });
 }
 
@@ -1213,17 +1403,21 @@ function openSearch(preset={}){
     <div id="scanArea" class="hidden" style="margin-top:10px"><video id="scanVideo" playsinline muted></video><p class="hint">책 뒷면 ISBN 바코드를 비춰주세요.</p></div>
     <div class="results" id="results"><p class="hint">검색하면 표지 이미지와 정보가 자동으로 채워져요.</p>${cfg.kakaoKey?'':'<p class="hint" style="color:var(--accent2)">💡 설정 → 카카오 API 키를 넣으면 국내 책 검색이 훨씬 정확해져요.</p>'}</div>`,
   m=>{
+    let turn=0; // 기다리는 동안 다시 검색하거나 다른 책을 누르면 먼저 것은 버린다
     const go=async()=>{
-      const q=m.querySelector('#sq').value.trim(); if(!q) return;
+      const q=m.querySelector('#sq').value.trim(), my=++turn; if(!q) return;
       const box=m.querySelector('#results');
       if(!navigator.onLine){box.innerHTML='<p class="hint">인터넷이 끊겨 책을 검색할 수 없어요. <b>직접 입력</b>으로 기록하면 연결된 뒤 시트에 올라갑니다.</p>';return}
       box.innerHTML='<p class="hint"><span class="spin"></span> 검색 중…</p>';
       const res=await searchBooks(q);
+      if(my!==turn) return;
       if(!res.length){box.innerHTML='<p class="hint">검색 결과가 없어요. 다른 검색어나 직접 입력을 이용해 주세요.'+(cfg.kakaoKey?'':'<br>(키 없는 무료 검색 한도가 찼을 수 있어요 → 설정에서 카카오 키 등록)')+'</p>';return}
       box.innerHTML=res.map((r,i)=>`<div class="res" data-i="${i}">${cvHtml(r)}<div class="meta"><b>${esc(r.title)}</b><span>${esc(r.author)}${r.publisher?' · '+esc(r.publisher):''}${r.pub?' · '+esc(r.pub.slice(0,4)):''}</span></div></div>`).join('');
       box.querySelectorAll('.res').forEach(el=>el.onclick=async()=>{
-        const r=res[+el.dataset.i]; el.style.opacity=.5;
+        const r=res[+el.dataset.i], mine=++turn;
+        box.querySelectorAll('.res').forEach(x=>{x.style.opacity=x===el?.5:''});
         await enrich(r);
+        if(mine!==turn||!document.contains(m)) return; // 그사이 창을 닫았으면 열지 않는다
         openEdit({...r,...preset});
       });
     };
@@ -1255,8 +1449,21 @@ async function startScan(m,onFound){
 function stopScan(){clearInterval(scanTimer);scanStream&&scanStream.getTracks().forEach(t=>t.stop());scanStream=null}
 
 /* ================== 기록 편집 ================== */
+// 창을 열어 둔 사이 다른 기기나 탭의 변경이 들어왔으면, 이 창에서 고친 칸만 바꾸고 나머지는 들어온 내용을 지킨다
+function mergeEdit(base,mine,cur){
+  const norm=v=>!v||(Array.isArray(v)&&!v.length)?'':JSON.stringify(v), out={...cur};
+  for(const k of new Set([...Object.keys(base),...Object.keys(mine)])){
+    if(k==='updatedAt'||k==='spine'||norm(base[k])===norm(mine[k])) continue;
+    out[k]=mine[k];
+  }
+  // 문장은 양쪽에서 더한 것을 모두 남긴다
+  const has=(list,q)=>list.some(x=>norm(x)===norm(q)), was=base.quotes||[];
+  out.quotes=[...(cur.quotes||[]).filter(q=>!has(was,q)||has(mine.quotes,q)),...mine.quotes.filter(q=>!has(was,q)&&!has(cur.quotes||[],q))];
+  return out;
+}
 function openEdit(src={}){
   const isNew=!src.id;
+  const base=isNew?null:JSON.parse(JSON.stringify(books.find(x=>x.id===src.id)||src));
   const b=Object.assign({id:uid(),title:'',author:'',publisher:'',cover:'',isbn:'',pages:0,status:'done',start:'',end:today(),rating:0,review:'',quotes:[],createdAt:new Date().toISOString()},src);
   if(isNew&&src.end===undefined) b.end=today();
   b.quotes=[...(b.quotes||[])];
@@ -1319,11 +1526,16 @@ function openEdit(src={}){
       b.title=$m('#eTitle').value.trim();b.author=$m('#eAuthor').value.trim();b.isbn=$m('#eIsbn').value.trim();
       if(!b.title&&!b.isbn) return toast('제목을 먼저 입력해 주세요');
       e.target.innerHTML='<span class="spin"></span> 찾는 중';
-      const c=await findCover(b); e.target.textContent='🔎 표지 자동 찾기';
+      const c=await findCover(b); if(!document.contains(m)) return;
+      e.target.textContent='🔎 표지 자동 찾기';
       if(c){b.cover=c;drawCover();toast('표지를 찾았어요')}else toast('표지를 못 찾았어요. 사진으로 등록해 보세요');
     };
     $m('#upCover').onclick=()=>pickImage(url=>{b.cover=url;drawCover()});
+    const formKey=()=>JSON.stringify([...m.querySelectorAll('input:not(#eCoverUrl),textarea')].map(x=>x.value).concat(b.cover,b.status,b.rating,b.quotes));
+    const opened=formKey(); modalUnsaved=()=>formKey()!==opened;
     $m('#eSave').onclick=async()=>{
+      const start=$m('#eStart').value, end=$m('#eEnd').value;
+      if(b.status!=='reading'&&start&&end&&end<start) return toast((b.status==='stopped'?'중단일':'완독일')+'이 시작일보다 빨라요');
       b.title=$m('#eTitle').value.trim(); if(!b.title) return toast('제목을 입력해 주세요');
       b.author=$m('#eAuthor').value.trim();b.publisher=$m('#ePub').value.trim();
       b.pages=+$m('#ePages').value||0;b.isbn=$m('#eIsbn').value.trim();
@@ -1332,13 +1544,13 @@ function openEdit(src={}){
       const pending=$m('#qText').value.trim(); if(pending) b.quotes.push({text:pending,page:$m('#qPage').value.trim()});
       ['pub','desc'].forEach(k=>delete b[k]);
       const i=books.findIndex(x=>x.id===b.id);
-      if(i>=0) books[i]=b; else books.push(b);
-      save(); closeModal();
+      if(i>=0) books[i]=base?mergeEdit(base,b,books[i]):b; else books.push(b);
+      const ok=save(); closeModal();
       if(isNew&&b.end){selYear=b.end.slice(0,4)}
-      toast(isNew?'책탑에 쌓였어요 📚':'수정했어요'); render();
-      // 표지가 없으면 백그라운드로 한 번 더 찾아보기
-      if(!b.cover){const c=await findCover(b).catch(()=>'');if(c){b.cover=c;save();render()}}
-      if(b.isbn&&(!b.pages||!b.heightMm)){await enrich(b);save();render()}
+      if(ok) toast(isNew?'책탑에 쌓였어요 📚':'수정했어요');
+      render();
+      // 비어 있는 표지와 쪽수는 백그라운드로 한 번 더 찾아본다
+      if(await fillBook(b.id)&&view!=='set') render();
     };
   });
 }
@@ -1559,7 +1771,7 @@ async function openSpineCrop(b,file){
       const url=spineDataUrl(canvas,box); if(!url) return toast('이미지가 너무 커요');
       b=books.find(x=>x.id===b.id)||b; // 고르는 동안 동기화로 바뀌었을 수 있어 다시 찾는다
       b.spineImg=url; b.spineAspect=Math.round(box.w/box.h*10000)/10000;
-      save(); render(); openDetail(b.id); toast('책등을 넣었어요');
+      const ok=save(); render(); openDetail(b.id); if(ok) toast('책등을 넣었어요');
     };
   });
 }
@@ -1594,15 +1806,16 @@ function openDetail(id){
     <div class="btns"><button class="btn ghost" id="dEdit">✏️ 수정</button><button class="btn ghost" id="dShare">🔗 공유</button></div>
     <button class="btn danger" id="dDel" style="margin-top:8px">삭제</button>`,
   m=>{
-    m.querySelector('#dEdit').onclick=()=>openEdit(b);
+    const fresh=()=>books.find(x=>x.id===id)||b; // 창을 열어 둔 사이 동기화로 기록이 바뀌었을 수 있다
+    m.querySelector('#dEdit').onclick=()=>openEdit(fresh());
     m.querySelector('#dKyobo').onclick=()=>window.open(kyoboUrl(b),'_blank','noopener');
     m.querySelector('#dSpinePick').onclick=()=>pickFile(f=>openSpineCrop(b,f));
     m.querySelector('#dSpinePaste').onclick=async()=>{
       const f=await pasteImage(); if(f) openSpineCrop(b,f);
     };
     const sd=m.querySelector('#dSpineDel');
-    if(sd) sd.onclick=()=>{delete b.spineImg;delete b.spineAspect;save();render();openDetail(b.id);toast('책등 이미지를 지웠어요')};
-    const dd=m.querySelector('#dDone'); if(dd) dd.onclick=()=>openEdit({...b,status:'done',end:today()});
+    if(sd) sd.onclick=()=>{const c=fresh();delete c.spineImg;delete c.spineAspect;const ok=save();render();openDetail(id);if(ok) toast('책등 이미지를 지웠어요')};
+    const dd=m.querySelector('#dDone'); if(dd) dd.onclick=()=>openEdit({...fresh(),status:'done',end:today()});
     m.querySelector('#dShare').onclick=async()=>{
       const txt=`📚 ${b.title}${b.author?' / '+b.author:''}\n${starTxt(b.rating)}\n${b.review||''}${(b.quotes||[])[0]?`\n\n“${b.quotes[0].text}”`:''}`;
       if(navigator.share) navigator.share({text:txt}).catch(()=>{}); else {await navigator.clipboard.writeText(txt);toast('클립보드에 복사했어요')}
@@ -1657,10 +1870,11 @@ $('#keyTest').onclick=async e=>{
   } else lines.push('⚪ 국립중앙도서관: 키 없음');
   out.textContent=lines.join('\n');
 };
-$('#exportBtn').onclick=()=>{
+function exportBackup(){
   const blob=new Blob([JSON.stringify({app:'bookstack',v:1,books,cfg:{goal:cfg.goal}},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`책탑_백업_${today()}.json`;a.click();
-};
+}
+$('#exportBtn').onclick=exportBackup;
 $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=async e=>{
   const f=e.target.files[0];
@@ -1671,44 +1885,56 @@ $('#importFile').onchange=async e=>{
     j=JSON.parse(await f.text());
     if(!Array.isArray(j.books)) throw 0;
   }catch(_){return toast('백업 파일을 읽지 못했어요')}
-  if(!await askConfirm(`${j.books.length}권을 가져옵니다. 같은 기록은 덮어쓰고 나머지는 합칠까요?`,'가져오기')) return;
-  const map=new Map(books.map(b=>[b.id,b])); j.books.forEach(b=>map.set(b.id,b));
-  books=[...map.values()]; if(j.cfg?.goal) cfg.goal=j.cfg.goal; save(); saveCfg();
+  const list=j.books.filter(b=>b&&typeof b==='object').map(cleanBook);
+  if(!await askConfirm(`백업의 ${list.length}권을 지금 기록과 합칠까요?`,'가져오기')) return;
+  // 백업보다 나중에 고친 기록이 있으면 어느 쪽을 남길지 묻는다. 그냥 닫으면 최근 기록을 지킨다
+  const newer=new Set(list.filter(b=>{
+    const cur=books.find(x=>x.id===b.id);
+    return cur&&bookKey(cur)!==bookKey(b)&&toTime(cur.updatedAt)>toTime(b.updatedAt||b.createdAt);
+  }).map(b=>b.id));
+  if(newer.size&&await askConfirm(`${newer.size}권은 백업한 뒤에 고친 기록이 이 기기에 있어요. 백업 내용으로 되돌릴까요?`,'백업으로 되돌리기','최근 기록 유지')) newer.clear();
+  const map=new Map(books.map(b=>[b.id,b])); list.forEach(b=>{if(!newer.has(b.id)) map.set(b.id,b)});
+  books=[...map.values()]; if(+j.cfg?.goal>=1) cfg.goal=+j.cfg.goal; const ok=save(); saveCfg();
   selYear='all'; go('stack'); // 가져온 책이 바로 보이게 전체 연도의 쌓아보기로 이동
-  toast(`${j.books.length}권을 가져왔어요`);
+  if(ok) toast(`${list.length-newer.size}권을 가져왔어요`+(newer.size?` · 최근 기록 유지 ${newer.size}권`:''));
 };
-$('#refetchAll').onclick=async e=>{
+$('#refetchAll').onclick=async()=>{
+  const btn=$('#refetchAll');
   const targets=books.filter(b=>!b.cover||!b.pages||(cfg.nlKey&&!b.heightMm)); if(!targets.length) return toast('보완할 책이 없어요');
   let ok=0;
+  btn.disabled=true;
   for(const [i,b] of targets.entries()){
-    e.target.innerHTML=`<span class="spin"></span> ${i+1}/${targets.length}`;
-    const before=JSON.stringify(b);
-    if(!b.cover||!b.isbn){const c=await (b.isbn?findCover(b):findCoverExact(b)).catch(()=>''); if(c&&!b.cover) b.cover=c;}
-    await enrich(b).catch(()=>{});
-    if(JSON.stringify(b)!==before){ok++;save()}
+    btn.innerHTML=`<span class="spin"></span> ${i+1}/${targets.length}`;
+    if(await fillBook(b.id,true)) ok++;
   }
+  btn.disabled=false;
   const noCover=books.filter(b=>!b.cover).length;
-  e.target.textContent='🖼️ 표지·두께 일괄 보완'; toast(`${ok}권을 보완했어요`+(noCover?` · 표지 없는 책 ${noCover}권`:'')); render();
+  btn.textContent='🖼️ 표지·두께 일괄 보완'; toast(`${ok}권을 보완했어요`+(noCover?` · 표지 없는 책 ${noCover}권`:'')); render();
 };
-$('#sampleBtn').onclick=async e=>{
-  const y=new Date().getFullYear(), m=pad(new Date().getMonth()+1);
+$('#sampleBtn').onclick=async()=>{
+  const btn=$('#sampleBtn');
+  if(books.length&&!await askConfirm(`지금 기록 ${books.length}권에 예시 책 10권이 섞입니다. 지우려면 한 권씩 삭제해야 해요. 넣을까요?`,'넣기')) return;
+  btn.disabled=true;
   const s=[['사피엔스','유발 하라리',636,5],['데미안','헤르만 헤세',248,4],['어린 왕자','생텍쥐페리',140,5],['죽음의 수용소에서','빅터 프랭클',224,5],
     ['사랑의 기술','에리히 프롬',196,4],['명상록','마르쿠스 아우렐리우스',336,4],['아몬드','손원평',268,4],['불편한 편의점','김호연',268,3],
     ['코스모스','칼 세이건',720,5],['채식주의자','한강',247,4]];
-  e.target.innerHTML='<span class="spin"></span> 표지 불러오는 중…';
+  btn.innerHTML='<span class="spin"></span> 표지 불러오는 중…';
+  const made=[];
   for(const [i,[t,a,p,r]] of s.entries()){
     const d=new Date(); d.setDate(d.getDate()-i*4-1);
     const b={id:uid(),title:t,author:a,publisher:'',cover:'',isbn:'',pages:p,status:'done',start:'',end:ymd(d),rating:r,review:'',quotes:[],createdAt:new Date().toISOString()};
     b.cover=await findCover(b).catch(()=>'');
-    books.push(b);
+    made.push(b);
   }
-  books.find(b=>b.title==='데미안').quotes=[{text:'새는 알에서 나오려고 투쟁한다. 알은 세계이다.',page:'123'}];
-  save(); e.target.textContent='예시 책 10권 넣어보기'; toast('예시를 넣었어요'); go('stack');
+  books.push(...made); btn.disabled=false;
+  made.find(b=>b.title==='데미안').quotes=[{text:'새는 알에서 나오려고 투쟁한다. 알은 세계이다.',page:'123'}];
+  const ok=save(); btn.textContent='예시 책 10권 넣어보기'; if(ok) toast('예시를 넣었어요'); go('stack');
 };
 
 /* ================== 구글 시트 동기화 ================== */
 const SYNC_URL_RE=/^https:\/\/script\.google\.com\/(a\/[^/]+\/)?macros\/s\/[\w-]+\/exec$/;
 const SYNC_BATCH=20;
+const REJECT_FINAL=['too_long','bad_id'];
 const PREFS_ID='__settings__'; // 개인 설정은 시트의 책 줄과 같은 형식의 특별한 줄 하나로 저장한다
 let syncBusy=false, syncAgain=false, syncTimer=null, syncError='', syncRejected={}, syncTried=0, syncWarned=false;
 const syncOn=()=>!!(cfg.syncUrl&&cfg.syncSecret);
@@ -1741,7 +1967,7 @@ function mergePrefs(row){
   if(/^(auto|#[0-9a-f]{6})$/i.test(row.spineColor||'')) cfg.spineColor=row.spineColor;
   if(+row.spineSize>=10&&+row.spineSize<=22) cfg.spineSize=+row.spineSize;
   prefsKey=prefsOf();
-  localStorage.setItem(LS_CFG,JSON.stringify(cfg));
+  put(LS_CFG,JSON.stringify(cfg));
   if(view==='set') $('#goalIn').value=cfg.goal;
   return true;
 }
@@ -1764,14 +1990,17 @@ function mergeRemote(res,sent){
   let changed=false;
   const fix=()=>{changed=true};
   const undirty=id=>{syncSt.dirty=syncSt.dirty.filter(x=>x!==id)};
+  const rejected=new Map((res.rejected||[]).map(r=>[r.id,r.error]));
   // 보내는 동안 다시 고친 책은 다음 차례에 또 올린다
   sent.forEach(s=>{
     if(s.id===PREFS_ID){ if(cfg.prefsAt===s.updatedAt) syncSt.prefsDirty=false; return; }
     if(s.deleted){ if(syncSt.deleted[s.id]===s.updatedAt) delete syncSt.deleted[s.id]; return; }
     const local=books.find(b=>b.id===s.id);
-    if(!local||local.updatedAt===s.updatedAt) undirty(s.id);
+    if(local&&local.updatedAt!==s.updatedAt) return;
+    // 거절된 책은 대기 목록에 남긴다. 그래야 시트에 있는 옛 내용이 이 기기의 새 내용을 덮지 않는다
+    if(local&&rejected.has(s.id)) syncRejected[s.id]=rejected.get(s.id)||'unknown';
+    else undirty(s.id);
   });
-  (res.rejected||[]).forEach(r=>{syncRejected[r.id]=r.error; undirty(r.id)});
   if(mergePrefs((res.rows||[]).find(r=>r.id===PREFS_ID))) fix();
   const rows=(res.rows||[]).filter(r=>/^[\w-]+$/.test(r.id||'')&&r.id!==PREFS_ID);
   rows.forEach(raw=>{
@@ -1783,7 +2012,7 @@ function mergeRemote(res,sent){
       return;
     }
     if(toTime(syncSt.deleted[raw.id])>=toTime(raw.updatedAt)&&syncSt.deleted[raw.id]) return;
-    const r=Object.assign({title:'',author:'',publisher:'',cover:'',isbn:'',pages:0,status:'done',start:'',end:'',rating:0,review:'',quotes:[]},raw);
+    const r=cleanBook(Object.assign({pages:0,status:'done'},raw));
     if(!local){
       books.push(r); snap.set(r.id,bookKey(r)); delete syncSt.deleted[r.id]; fix();
     }else if((!pending||toTime(r.updatedAt)>toTime(local.updatedAt))&&bookKey(r)!==bookKey(local)){
@@ -1803,7 +2032,9 @@ async function syncNow(){
   if(syncBusy){syncAgain=true;return false}
   clearTimeout(syncTimer);
   syncBusy=true; syncAgain=false; syncTried=Date.now(); drawSyncStatus();
-  let changed=false, ok=false;
+  let changed=pullStored(), ok=false;
+  // 드라이브 오류처럼 잠깐 생긴 문제로 거절된 책은 동기화할 때마다 다시 올려 본다. 너무 긴 책은 고칠 때까지 기다린다
+  for(const id of Object.keys(syncRejected)) if(!REJECT_FINAL.includes(syncRejected[id])) delete syncRejected[id];
   try{
     if(syncSt.url!==cfg.syncUrl){ // 처음 연결했거나 다른 시트로 바꾸면 전부 올린다
       syncSt.url=cfg.syncUrl; syncSt.lastSync=''; syncRejected={};
@@ -1822,11 +2053,12 @@ async function syncNow(){
     if(!syncWarned){syncWarned=true;toast('동기화 실패: 설정에서 확인해 주세요')}
   }
   syncBusy=false;
-  saveSync();
-  if(changed){
-    localStorage.setItem(LS_BOOKS,JSON.stringify(books));
-    if(view!=='set') render();
+  if(changed||storeFull||diskStale){
+    const w=writeBooks();
+    if(!w.ok) warnFull();
+    if((changed||w.changed)&&view!=='set') render();
   }
+  saveSync();
   drawSyncStatus();
   if(syncAgain) scheduleSync();
   return ok;
@@ -1847,7 +2079,7 @@ function drawSyncChip(){
 function drawSyncStatus(){
   drawSyncChip();
   const el=$('#syncStatus'); if(!el) return;
-  const rej=Object.keys(syncRejected).map(id=>books.find(b=>b.id===id)?.title).filter(Boolean);
+  const rej=long=>Object.keys(syncRejected).filter(id=>(syncRejected[id]==='too_long')===long).map(id=>books.find(b=>b.id===id)?.title).filter(Boolean).join(', ');
   const when=syncSt.lastSync?new Date(syncSt.lastSync).toLocaleString('ko-KR',{dateStyle:'short',timeStyle:'short'}):'';
   const lines=[];
   if(!syncOn()) lines.push('아직 연결하지 않았어요.');
@@ -1856,7 +2088,8 @@ function drawSyncStatus(){
   else if(syncError) lines.push('❌ '+syncError);
   else if(when) lines.push('✅ 마지막 동기화: '+when);
   if(syncOn()&&syncError&&syncSt.dirty.length) lines.push(`올리지 못한 책 ${syncSt.dirty.length}권은 다음에 다시 시도합니다.`);
-  if(rej.length) lines.push(`⚠️ 내용이 너무 길어 올리지 못한 책: ${rej.join(', ')}`);
+  if(rej(true)) lines.push(`⚠️ 내용이 너무 길어 올리지 못한 책: ${rej(true)}. 이 기기에는 그대로 있고, 줄여서 저장하면 다시 올립니다.`);
+  if(rej(false)) lines.push(`⚠️ 시트나 드라이브 오류로 올리지 못한 책: ${rej(false)}. 이 기기에는 그대로 있고, 다음 동기화 때 다시 올립니다.`);
   el.textContent=lines.join(' ');
 }
 function newSecret(){
